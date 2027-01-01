@@ -115,3 +115,7 @@ The shipment view offers actions for the current state and role. Each action ask
 
 Dispatch can see the latest risk on the shipment list, review timestamped scores on the detail page and request a fresh prediction. Demo scores carry a warning. Drivers and public visitors do not receive scores.
 
+### Operations overview
+
+Admins and managers land on the overview. Review the seven-day activity chart, fleet utilization, status counts and recent shipments. Select a status to open its filtered shipment list. The dashboard refreshes every 30 seconds.
+
