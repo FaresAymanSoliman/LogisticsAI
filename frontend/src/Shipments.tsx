@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Plus, RefreshCw, Sear
 import { label, request, stamp, statuses, useData, type Session, type Status } from './api'
 import { Badge, Field, Form, Modal, Notice, RouteLine } from './shared'
 import type { Customer } from './Customers'
+import { Progress } from './Progress'
 import { Dispatch } from './Dispatch'
 import './shipments.css'
 
@@ -75,6 +76,7 @@ function Detail({ session, id }: Props & { id: number }) {
       <small className="code">{job.trackingNumber}</small></div><Badge status={job.status} /></div>
     <div className="row">
       {dispatch && ['Pending', 'Delayed'].includes(job.status) && <Dispatch session={session} job={job} refresh={refresh} />}
+      <Progress session={session} job={job} refresh={refresh} />
     </div>
     <section className="card stack">
       <div className="row"><h2>Shipment details</h2>

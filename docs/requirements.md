@@ -107,3 +107,7 @@ Search the paginated list by route, tracking number or customer and filter by st
 
 Open a Pending or Delayed shipment to allocate resources. The picker filters by availability and capacity. Reassignment keeps the current pair selectable so dispatch can replace either resource. The API rechecks eligibility on submit.
 
+### Driver and status controls
+
+The shipment view offers actions for the current state and role. Each action asks for confirmation. Delay and cancellation require a reason. A driver returns to My assignment after delivery.
+
