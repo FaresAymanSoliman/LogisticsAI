@@ -66,7 +66,7 @@ After a shipment is created or edited, the backend attempts inference with a thr
 
 ## Integration coverage
 
-`dotnet test backend` runs five xUnit scenarios against the migrated SQL Server schema. Each test uses a distinct LogisticsAI_Test_GUID database, checks its name, and removes it at teardown. A fake HTTP transport isolates the model for valid, invalid and offline responses. The default is LocalDB. For another test server set LOGISTICS_TEST_SQL to a connection with database creation privileges. The fixture overrides the catalog. Never use production credentials.
+`dotnet test backend` runs xUnit scenarios against the migrated SQL Server schema. Each fixture uses a distinct LogisticsAI_Test_GUID database, checks its name, and removes it at teardown. A fake HTTP transport isolates the model for valid, invalid and offline responses. The default is LocalDB. For another test server set LOGISTICS_TEST_SQL to a connection with database creation privileges. The fixture overrides the catalog. Never use production credentials.
 
 | Design checks | Scenario |
 |---|---|
@@ -74,6 +74,7 @@ After a shipment is created or edited, the backend attempts inference with a thr
 | 4–15, 18–20 | Delayed replacement, rejection cases, public field allowlist, timestamps and terminal release |
 | 16 | Concurrent API requests, one winner and one conflict |
 | Additional | Role checks, revocation, stale writes, capacity, dashboard and prediction history |
+| Sample data | [Development import](operations.md#sample-data), repeated runs, existing record preservation, chronological timelines and driver access |
 
 ## Web client
 

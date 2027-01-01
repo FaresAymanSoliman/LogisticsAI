@@ -31,6 +31,17 @@ builder.Services.AddRateLimiter(options =>
 
 var app = builder.Build();
 
+if (args.Contains("--seed-demo"))
+{
+    if (!app.Environment.IsDevelopment() || args.Contains("--initialize"))
+        throw new InvalidOperationException("Run --seed-demo separately in Development only.");
+
+    await using var scope = app.Services.CreateAsyncScope();
+    var demo = ActivatorUtilities.CreateInstance<DemoData>(scope.ServiceProvider);
+    await demo.SeedAsync(app.Configuration["Demo:DriverPassword"]);
+    return;
+}
+
 if (args.Contains("--initialize"))
 {
     await Access.InitializeAsync(app.Services, app.Configuration);

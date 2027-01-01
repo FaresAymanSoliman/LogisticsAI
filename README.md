@@ -329,6 +329,10 @@ Enter the first administrator email and a unique 12–128 character password whe
 
 Stop the launcher with Ctrl+C. On subsequent starts run `.\Start-Local.ps1`. For separate terminals, alternative SQL Server configuration and deployment notes, see the [operator guide](docs/operations.md).
 
+### Optional sample data
+
+After initialization, [import the development examples](docs/operations.md#sample-data) to populate the dashboard with fictional customers, driver profiles, vehicles and shipments across all seven statuses. Use a separate terminal while the Python service is running to get risk scores for open shipments.
+
 ### First shipment
 
 1. In **Staff accounts**, create a user with the Driver role. Link that account in **Drivers** with a license and phone.

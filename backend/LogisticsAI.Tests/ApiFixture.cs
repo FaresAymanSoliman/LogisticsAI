@@ -106,6 +106,13 @@ public sealed class ApiFixture : IAsyncLifetime
 
     public void SetModelResponse(string? response) => model.Response = response;
 
+    public async Task SeedDemoAsync(string password)
+    {
+        await using var scope = server.Services.CreateAsyncScope();
+        var demo = ActivatorUtilities.CreateInstance<DemoData>(scope.ServiceProvider);
+        await demo.SeedAsync(password);
+    }
+
     public async Task DisposeAsync()
     {
         if (server is null) return;

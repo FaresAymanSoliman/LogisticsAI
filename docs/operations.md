@@ -19,6 +19,53 @@ When using a named SQL Server instance, set the connection in the API terminal b
 $env:ConnectionStrings__Logistics = 'Server=localhost\SQLEXPRESS;Database=LogisticsAI;Integrated Security=true;TrustServerCertificate=true'
 ```
 
+## Sample data
+
+Run the following from the project root against an initialized **development** database. Start the Python service first for real model calls using the synthetic records. The import works alongside a running Debug API.
+
+```powershell
+dotnet run --project backend/LogisticsAI.Api -c Release --launch-profile http -- --seed-demo
+```
+
+The command adds 12 fictional customers, 8 drivers with accounts, 8 vehicles and 16 shipments originating in Cairo. It also adds a disabled Demo Dispatch manager for attribution. No admin account is created or edited. Email addresses use the reserved .test domain. Driver licenses and vehicle plates begin with DEMO-. All tracking numbers are randomly generated.
+
+| Shipment status | Count |
+|---|---:|
+| Pending | 2 |
+| Assigned | 1 |
+| Picked up | 1 |
+| In transit | 2 |
+| Delayed | 1 |
+| Delivered | 8 |
+| Cancelled | 1 |
+
+The seven open shipments are scored after the import commits. If scoring stops, use **Run prediction** on an open shipment when the service is available. Five driver and vehicle pairs are occupied. Try assigning the 48 kg shipment or replacing the delayed load with a vehicle rated for at least 1,850 kg.
+
+The disabled dispatcher email is the import marker. Repeating the command skips the batch, preserving any changes made since the first run. A unique-key collision during import rolls back the new records. The command never clears existing data or runs at application startup.
+
+### Testing driver access
+
+The first driver is Omar Samir (`driver1@demo.logistics.test`), initially assigned to the Mansoura shipment. To choose a password on a fresh import, set `Demo__DriverPassword` before running the command. Without it all drivers receive independent random passwords that the command discards. A repeat import never resets passwords.
+
+```powershell
+$secret = Read-Host 'Demo driver password (12 to 128 characters)' -AsSecureString
+try {
+    $env:Demo__DriverPassword = [System.Net.NetworkCredential]::new('', $secret).Password
+    dotnet run --project backend/LogisticsAI.Api -c Release --launch-profile http -- --seed-demo
+} finally {
+    $env:Demo__DriverPassword = $null
+    $secret = $null
+}
+```
+
+Use a separate browser session for driver sign-in to keep your admin session active. The automated `DemoDataTests` scenario checks repeated imports, timeline order, assignment release, capacity, prediction coverage, existing records and driver access.
+
+If the local setup saved a Windows-protected credential at `.local/demo-driver.xml`, the same Windows user on the same machine can retrieve the first driver's password with this PowerShell command from the project root. The file is ignored by Git. The import command itself never writes credentials to disk.
+
+```powershell
+(Import-Clixml .\.local\demo-driver.xml).GetNetworkCredential().Password
+```
+
 ## Run services separately
 
 Start each command group in a separate terminal from the repository root. The server addresses are configured for local development. The Python application uses the standard library and the checked-in demonstration model.

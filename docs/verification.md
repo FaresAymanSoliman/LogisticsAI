@@ -6,7 +6,8 @@ The combined local branch is `integration/mvp`. The base is `develop` at `a99b7c
 
 | Check | Observed result |
 |---|---|
-| ASP.NET Core / SQL Server | Five integration scenarios passed. The test harness applied the migration to isolated LocalDB databases. |
+| ASP.NET Core / SQL Server | Six integration scenarios passed. The test harness applied the migration to isolated LocalDB databases. |
+| Development data | On `feature/demo-data`, a repeat import preserved existing records and login credentials. The local import produced 16 shipments, 63 status events, five active pairs and seven model scores. A demo driver saw one assignment and its public lookup returned the matching timeline. |
 | Allocation conflict | Two simultaneous requests produced one successful assignment and one 409 response. Direct duplicate inserts against all three filtered indexes failed. |
 | Shipment integrity | Delivery and cancellation released every assignment. Reassignment linked the replacement, preserved history and advanced the version. |
 | Public tracking | The test asserted the complete allowlist of response fields and the two fields in each event. |
