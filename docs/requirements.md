@@ -111,3 +111,7 @@ Open a Pending or Delayed shipment to allocate resources. The picker filters by 
 
 The shipment view offers actions for the current state and role. Each action asks for confirmation. Delay and cancellation require a reason. A driver returns to My assignment after delivery.
 
+### Risk display
+
+Dispatch can see the latest risk on the shipment list, review timestamped scores on the detail page and request a fresh prediction. Demo scores carry a warning. Drivers and public visitors do not receive scores.
+

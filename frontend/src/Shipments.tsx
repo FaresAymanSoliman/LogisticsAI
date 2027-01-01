@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Plus, RefreshCw, Sear
 import { label, request, stamp, statuses, useData, type Session, type Status } from './api'
 import { Badge, Field, Form, Modal, Notice, RouteLine } from './shared'
 import type { Customer } from './Customers'
+import { Predictions, type Prediction } from './Predictions'
 import { Progress } from './Progress'
 import { Dispatch } from './Dispatch'
 import './shipments.css'
@@ -10,11 +11,13 @@ import './shipments.css'
 type Job = {
   id: number; trackingNumber: string; status: Status; customer: string; originCity: string
   destinationCity: string; shippingMethod: string; weightKg: number; estimatedDeliveryDate: string
+  prediction?: Prediction
   driver?: string; plateNumber?: string
 }
 export type Shipment = Job & {
   customerId: number; rowVersion: string; phoneNumber: string; distanceKm: number
   originAddress: string; destinationAddress: string; createdAt: string
+  predictions: Prediction[]
   history: { newStatus: Status; changedAt: string; note?: string }[]
   assignments: {
     id: number; driverId: number; vehicleId: number; driver: string; plateNumber: string
@@ -105,6 +108,7 @@ function Detail({ session, id }: Props & { id: number }) {
         </div>)}
       </section>
     </div>
+    {dispatch && <Predictions job={job} session={session} refresh={refresh} />}
     {editing && <Editor session={session} job={job} close={saved => { setEditing(false); if (saved) refresh() }} />}
   </div>
 }
@@ -140,7 +144,9 @@ export function Shipments({ session }: Props) {
           <div><RouteLine from={job.originCity} to={job.destinationCity} /><small>{job.customer}</small></div>
           <div>{stamp(job.estimatedDeliveryDate)}<small>Estimated delivery</small></div>
           <div>{job.driver || 'Unassigned'}<small>{job.plateNumber || label(job.shippingMethod)}</small></div>
-          <Badge status={job.status} /><ArrowRight />
+          <div><Badge status={job.status} />{dispatch && job.prediction && <small>
+            {job.prediction.modelVersion.startsWith('demo-') && 'Demo · '}{job.prediction.riskLevel} risk
+          </small>}</div><ArrowRight />
         </a>)}
         {dispatch && <footer className="row toolbar"><p>{data.total} shipments</p><div className="row">
           <button aria-label="Previous page" onClick={() => go(page - 1)} disabled={page <= 1}><ChevronLeft /></button>{page}
