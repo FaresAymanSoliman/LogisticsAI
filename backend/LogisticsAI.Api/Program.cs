@@ -11,6 +11,7 @@ builder.Services.AddDbContext<LogisticsDb>(options =>
 builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<ShipmentWorkflow>();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ApiErrors>();
 builder.Services.AddAccess(builder.Configuration, builder.Environment);

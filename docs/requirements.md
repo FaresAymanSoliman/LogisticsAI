@@ -34,3 +34,7 @@ Dispatch staff use `GET` and `POST /api/vehicles` for the fleet and `PUT /api/ve
 
 Dispatch uses `POST /api/shipments` to create a Pending shipment with initial history and a random 96-bit tracking number. Edit a Pending shipment with `PUT /api/shipments/{id}`. Send a future delivery time with a UTC offset. Include the rowVersion from the last detail response on edits, assignments and status changes. Refresh after HTTP 409.
 
+## Dispatch
+
+Use `POST /api/shipments/{id}/assignments` with driverId, vehicleId, rowVersion and an optional note. The API checks the shipment state, active resources, current usage and weight in a serializable transaction. The new assignment, Assigned status and history commit together. Capacity errors return 400. Allocation conflicts, stale updates and SQL deadlocks return 409.
+

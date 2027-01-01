@@ -8,6 +8,11 @@ public sealed class ApiErrors : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception error, CancellationToken token)
     {
+        if (error is WorkflowError workflow)
+        {
+            await Results.Problem(statusCode: workflow.Status, detail: workflow.Message).ExecuteAsync(context);
+            return true;
+        }
         var message = error switch
         {
             DbUpdateConcurrencyException => "This record changed. Refresh and try again.",
