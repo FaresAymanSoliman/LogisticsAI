@@ -7,6 +7,8 @@ import { request, type Session } from './api'
 import { Users } from 'lucide-react'
 import { ContactRound } from 'lucide-react'
 import { Customers } from './Customers'
+import { IdCard } from 'lucide-react'
+import { Drivers } from './Drivers'
 import { Accounts } from './Accounts'
 import { TrackingPage } from './Tracking'
 import { Brand, Field, Form } from './shared'
@@ -16,6 +18,8 @@ function pages(session: Session): Page[] {
   const items: Page[] = []
   if (session.role !== 'Driver')
     items.push({ key: 'customers', label: 'Customers', icon: ContactRound, content: <Customers session={session} /> })
+  if (session.role !== 'Driver')
+    items.push({ key: 'drivers', label: 'Drivers', icon: IdCard, content: <Drivers session={session} /> })
   if (session.role === 'Admin')
     items.push({ key: 'accounts', label: 'Staff accounts', icon: Users, content: <Accounts session={session} /> })
   return items

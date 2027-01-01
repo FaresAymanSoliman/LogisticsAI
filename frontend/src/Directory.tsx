@@ -11,11 +11,12 @@ type DirectoryProps<T> = {
   editor: (item?: T) => ReactNode
   save?: (values: Record<string, string>, item?: T) => object
   editLabel?: (item: T) => string | undefined
+  onSaved?: () => void
   endpoint?: (item: T) => string
 }
 
 export function Directory<T extends RecordRow>({ session, title, singular, path, columns, values,
-  editor, save, editLabel, endpoint }: DirectoryProps<T>) {
+  editor, save, editLabel, endpoint, onSaved }: DirectoryProps<T>) {
   const { data, error, refresh } = useData<T[]>(path, session)
   const [query, setQuery] = useState('')
   const [selected, select] = useState<T | 'new'>()
@@ -42,6 +43,7 @@ export function Directory<T extends RecordRow>({ session, title, singular, path,
       <Form action={action} submit={async data => {
         const url = item ? endpoint?.(item) ?? path + '/' + item.id : path
         await request(url, session, save ? save(data, item) : data, item ? 'PUT' : 'POST')
+        onSaved?.()
         select(undefined)
         refresh()
       }}>{editor(item)}</Form>

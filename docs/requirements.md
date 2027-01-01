@@ -91,3 +91,7 @@ Admins can search by staff name, email or role, add accounts with a minimum 12-c
 
 Dispatch can create, find and update a recipient from Customers. Register a customer before creating their first shipment.
 
+### Driver directory
+
+The Drivers screen links eligible accounts, updates profile status and displays a link to the active shipment when a driver is occupied.
+
