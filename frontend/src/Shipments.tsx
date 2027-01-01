@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Plus, RefreshCw, Sear
 import { label, request, stamp, statuses, useData, type Session, type Status } from './api'
 import { Badge, Field, Form, Modal, Notice, RouteLine } from './shared'
 import type { Customer } from './Customers'
+import { Dispatch } from './Dispatch'
 import './shipments.css'
 
 type Job = {
@@ -72,6 +73,9 @@ function Detail({ session, id }: Props & { id: number }) {
     <div className="row">{back}<button onClick={refresh}><RefreshCw />Refresh</button></div>
     <div className="row"><div><h1><RouteLine from={job.originCity} to={job.destinationCity} /></h1>
       <small className="code">{job.trackingNumber}</small></div><Badge status={job.status} /></div>
+    <div className="row">
+      {dispatch && ['Pending', 'Delayed'].includes(job.status) && <Dispatch session={session} job={job} refresh={refresh} />}
+    </div>
     <section className="card stack">
       <div className="row"><h2>Shipment details</h2>
         {dispatch && job.status === 'Pending' && <button onClick={() => setEditing(true)}>Edit shipment</button>}</div>
