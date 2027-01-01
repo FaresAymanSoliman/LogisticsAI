@@ -4,12 +4,17 @@ import { ArrowRight, LogOut, type LucideIcon } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
 import { request, type Session } from './api'
+import { Users } from 'lucide-react'
+import { Accounts } from './Accounts'
 import { TrackingPage } from './Tracking'
 import { Brand, Field, Form } from './shared'
 
 type Page = { key: string; label: string; icon: LucideIcon; content: React.ReactNode }
-function pages(_session: Session): Page[] {
-  return []
+function pages(session: Session): Page[] {
+  const items: Page[] = []
+  if (session.role === 'Admin')
+    items.push({ key: 'accounts', label: 'Staff accounts', icon: Users, content: <Accounts session={session} /> })
+  return items
 }
 
 function Workspace({ session, logout }: { session: Session; logout: () => void }) {

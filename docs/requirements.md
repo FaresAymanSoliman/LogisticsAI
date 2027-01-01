@@ -83,3 +83,7 @@ The React 19 client uses strict TypeScript, Vite and a same-origin /api proxy. N
 
 Visitors enter a tracking number on the home page. The screen requests an update every 30 seconds, displays events newest first in local time and supports manual refresh. The staff sign-in link opens a separate form.
 
+### Account screen
+
+Admins can search by staff name, email or role, add accounts with a minimum 12-character password, and confirm access changes. Create the Driver account before registering a driver profile.
+
