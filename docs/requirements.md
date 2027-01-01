@@ -64,3 +64,14 @@ After a shipment is created or edited, the backend attempts inference with a thr
 
 `GET /api/dashboard` returns lifetime totals and status counts, assigned pairs, active drivers and vehicles, open shipments whose latest recorded risk is High, and seven calendar days of creation and delivery counts in UTC. Utilization divides assigned pairs by active resources of each type. Counts are live reads, so concurrent updates can briefly cause differences across metrics.
 
+## Integration coverage
+
+`dotnet test backend` runs five xUnit scenarios against the migrated SQL Server schema. Each test uses a distinct LogisticsAI_Test_GUID database, checks its name, and removes it at teardown. A fake HTTP transport isolates the model for valid, invalid and offline responses. The default is LocalDB. For another test server set LOGISTICS_TEST_SQL to a connection with database creation privileges. The fixture overrides the catalog. Never use production credentials.
+
+| Design checks | Scenario |
+|---|---|
+| 1–3, 17 | Direct duplicate inserts against each filtered index and duplicate plate API conflict |
+| 4–15, 18–20 | Delayed replacement, rejection cases, public field allowlist, timestamps and terminal release |
+| 16 | Concurrent API requests, one winner and one conflict |
+| Additional | Role checks, revocation, stale writes, capacity, dashboard and prediction history |
+
