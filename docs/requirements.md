@@ -50,3 +50,9 @@ Send status, rowVersion and an optional note to `POST /api/shipments/{id}/status
 
 `GET /api/tracking/{number}` is anonymous and accepts the full tracking number. The response is limited to the number, current status, two cities, estimated delivery time and ordered public events (status and time). The status Delayed is visible. Notes, reasons, staff, customer details, street addresses and predictions stay private. Treat tracking numbers as private links.
 
+## Python model
+
+Run `python ai-service/service.py` for local WSGI inference on 127.0.0.1:8010. The committed logistic regression model uses deterministic synthetic data. Its outputs demonstrate the workflow only. Never interpret its validation score as real-world accuracy. The API sends distanceKm, weightKg, shippingMethod and promisedHours (the interval from creation to estimated delivery). It sends no customer details. Probabilities below 0.35 are Low, from 0.35 to below 0.65 are Medium and from 0.65 are High. The model does not estimate delay minutes.
+
+Reproduce the demo with `python ai-service/train.py`. For real data, use `python ai-service/train.py --csv PATH --output PATH_TO_NEW_MODEL.json` with a chronological UTF-8 CSV containing those four headers plus delayed (1 when actual delivery was later than the original promise, 0 otherwise). Include only completed shipments, exclude cancellations and keep the dataset out of Git. Both outcomes must occur in the first 80%. The last 20% reports a Brier score (mean squared probability error, lower is better). Check calibration and performance by service and route on representative data before operational use. Set LOGISTICS_MODEL to the reviewed JSON and restart. Version strings identify source, feature set and coefficient digest. Use a production WSGI host on a private network for deployment.
+
