@@ -16,3 +16,7 @@ Admins can list and create accounts at `/api/users` and use `PUT /api/users/{id}
 
 The API pins Microsoft.Bcl.Cryptography 11.0.1 to resolve the transitive NuGet warning. Deploy ASP.NET Core and .NET runtimes 11.0.1 or later on the 11.0 line as well. See [Microsoft's advisory](https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
 
+## Customers
+
+Dispatch staff can list and register customers with `GET` and `POST /api/customers`. Update the full contact record with `PUT /api/customers/{id}`. A name, phone and address are required. Email is optional. No customer login is needed. Changes to contact details leave shipment route addresses intact.
+
