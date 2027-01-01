@@ -20,3 +20,7 @@ The API pins Microsoft.Bcl.Cryptography 11.0.1 to resolve the transitive NuGet w
 
 Dispatch staff can list and register customers with `GET` and `POST /api/customers`. Update the full contact record with `PUT /api/customers/{id}`. A name, phone and address are required. Email is optional. No customer login is needed. Changes to contact details leave shipment route addresses intact.
 
+## Drivers
+
+`GET /api/drivers/accounts` lists unlinked active Driver accounts. Register a profile with `POST /api/drivers`. Account and license must each be unique. `GET /api/drivers` returns profile and account flags plus the current shipment ID. `PUT /api/drivers/{id}` updates phone, license and activation. A driver is available only when both flags are true and no shipment is assigned.
+
