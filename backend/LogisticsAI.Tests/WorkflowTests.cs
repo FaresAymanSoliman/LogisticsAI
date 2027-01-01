@@ -158,6 +158,9 @@ public sealed class WorkflowTests : IAsyncLifetime
         await Post(api.Manager, $"shipments/{id}/predictions", new { }, NoContent);
         var dashboard = await api.Manager.GetFromJsonAsync<JsonElement>("/api/dashboard");
         Assert.Equal(1, dashboard.GetProperty("highRisk").GetInt32());
+        var high = await api.Manager.GetFromJsonAsync<JsonElement>("/api/shipments?highRisk=true");
+        Assert.Equal(1, high.GetProperty("total").GetInt32());
+        Assert.Equal(Forbidden, (await api.Driver.GetAsync("/api/shipments?highRisk=true")).StatusCode);
         Assert.Equal(7, dashboard.GetProperty("days").GetArrayLength());
         var list = await api.Manager.GetFromJsonAsync<JsonElement>("/api/shipments?search=Cairo&status=Pending");
         Assert.Equal(1, list.GetProperty("total").GetInt32());
@@ -169,5 +172,8 @@ public sealed class WorkflowTests : IAsyncLifetime
         api.SetModelResponse(null);
         var offline = await api.Read(await api.Create());
         Assert.Empty(offline.GetProperty("predictions").EnumerateArray());
+        await api.Change(id, "Cancelled");
+        high = await api.Manager.GetFromJsonAsync<JsonElement>("/api/shipments?highRisk=true");
+        Assert.Equal(0, high.GetProperty("total").GetInt32());
     }
 }

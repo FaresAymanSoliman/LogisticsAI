@@ -30,9 +30,12 @@ public sealed class ShipmentsController(LogisticsDb db, PredictionService predic
 
     [HttpGet]
     public async Task<IActionResult> List(CancellationToken ct, ShipmentStatus? status = null,
-        [MaxLength(100)] string? search = null, [Range(1, 1000000)] int page = 1, [Range(1, 100)] int size = 20)
+        [MaxLength(100)] string? search = null, [Range(1, 1000000)] int page = 1, [Range(1, 100)] int size = 20,
+        bool highRisk = false)
     {
         var query = Visible();
+        if (highRisk && User.IsInRole("Driver")) return Forbid();
+        if (highRisk) query = query.WithHighRisk();
         if (status.HasValue) query = query.Where(x => x.Status == status.Value);
         if (!string.IsNullOrWhiteSpace(search))
         {

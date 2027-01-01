@@ -135,3 +135,7 @@ The client buffers its four numeric and categorical inputs as a small JSON reque
 
 Below 851 CSS pixels, use the Menu button in the header to reach every staff page. Selecting a page collapses the menu.
 
+### High risk drill-down
+
+The High risk tile uses `GET /api/shipments?highRisk=true` to show the same open jobs counted on the dashboard. This filter is limited to dispatch roles.
+

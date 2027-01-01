@@ -118,11 +118,13 @@ export function Shipments({ session }: Props) {
   const id = Number(target)
   const [editing, setEditing] = useState(target === 'new')
   const [query, search] = useState('')
-  const [status, filter] = useState<string>(statuses.find(s => s === target) ?? '')
+  const [status, filter] = useState<string>(target === 'HighRisk' && session.role !== 'Driver'
+    ? 'HighRisk' : statuses.find(s => s === target) ?? '')
   const [page, go] = useState(1)
   const dispatch = session.role !== 'Driver'
   const params = new URLSearchParams({ page: String(page), search: query })
-  if (status) params.set('status', status)
+  if (status === 'HighRisk') params.set('highRisk', 'true')
+  else if (status) params.set('status', status)
   const { data, error, refresh } = useData<List>(id ? null : 'shipments?' + params, session, 30000)
   if (id) return <Detail id={id} session={session} />
   return <div className="stack">
@@ -135,6 +137,7 @@ export function Shipments({ session }: Props) {
           maxLength={100} value={query} onChange={e => { search(e.target.value); go(1) }} /></label>
         <select aria-label="Filter by status" value={status} onChange={e => { filter(e.target.value); go(1) }}>
           <option value="">All statuses</option>
+          <option value="HighRisk">High risk · open</option>
           {statuses.map(s => <option key={s} value={s}>{label(s)}</option>)}
         </select>
       </div>}
@@ -148,7 +151,7 @@ export function Shipments({ session }: Props) {
             {job.prediction.modelVersion.startsWith('demo-') && 'Demo · '}{job.prediction.riskLevel} risk
           </small>}</div><ArrowRight />
         </a>)}
-        {dispatch && <footer className="row toolbar"><p>{data.total} shipments</p><div className="row">
+        {dispatch && <footer className="row toolbar"><p>{data.total} {data.total === 1 ? 'shipment' : 'shipments'}</p><div className="row">
           <button aria-label="Previous page" onClick={() => go(page - 1)} disabled={page <= 1}><ChevronLeft /></button>{page}
           <button aria-label="Next page" onClick={() => go(page + 1)} disabled={page * data.size >= data.total}><ChevronRight /></button>
         </div></footer>}

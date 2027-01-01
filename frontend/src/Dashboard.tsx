@@ -21,7 +21,7 @@ export function Dashboard({ session }: { session: Session }) {
     { title: 'Total shipments', count: data.total, icon: Boxes, link: '#shipments' },
     { title: 'In transit', count: data.byStatus.InTransit, icon: Truck, link: '#shipments/InTransit' },
     { title: 'Delayed', count: data.byStatus.Delayed, icon: AlertTriangle, link: '#shipments/Delayed' },
-    { title: 'High risk', count: data.highRisk, icon: ChartNoAxesColumn, link: '#shipments' },
+    { title: 'High risk', count: data.highRisk, icon: ChartNoAxesColumn, link: '#shipments/HighRisk' },
   ]
   return <div className="stack overview">
     <div className="row"><div><h1>Operations overview</h1><small>All shipments · Updates every 30 seconds</small></div>

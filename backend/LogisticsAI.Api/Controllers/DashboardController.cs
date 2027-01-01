@@ -21,10 +21,7 @@ public sealed class DashboardController(LogisticsDb db) : ControllerBase
         var assigned = await db.ShipmentAssignments.CountAsync(a => a.ReleasedAt == null, ct);
         var drivers = await db.Drivers.CountAsync(d => d.IsActive && d.User.IsActive, ct);
         var vehicles = await db.Vehicles.CountAsync(v => v.IsActive, ct);
-        var risk = await db.Shipments
-            .Where(s => s.Status != ShipmentStatus.Delivered && s.Status != ShipmentStatus.Cancelled)
-            .Select(s => s.Predictions.OrderByDescending(p => p.Id).Select(p => (RiskLevel?)p.RiskLevel).FirstOrDefault())
-            .CountAsync(level => level == RiskLevel.High, ct);
+        var risk = await db.Shipments.WithHighRisk().CountAsync(ct);
         var since = DateTime.UtcNow.Date.AddDays(-6);
         var activity = await db.ShipmentStatusHistory.Where(h => h.ChangedAt >= since &&
                 (h.NewStatus == ShipmentStatus.Pending || h.NewStatus == ShipmentStatus.Delivered))
