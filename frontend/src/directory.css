@@ -1,0 +1,18 @@
+.table-card { padding: 0; overflow: hidden }
+.table-card > p { padding: 2rem }
+.scroll { overflow: auto }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; text-align: left }
+th, td { border-top: 1px solid #e5eaf1; padding: 1rem 1.25rem; white-space: nowrap; max-width: 34rem; overflow: hidden; text-overflow: ellipsis }
+th { background: #f8fafd; color: #66758c; font-size: .79rem; font-weight: 750 }
+td button { padding: .48rem .8rem; font-size: .85rem }
+tbody tr:hover { background: #fafcff }
+.toolbar { padding: 1.05rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap }
+.toolbar select { width: auto }
+.search { display: flex; align-items: center; gap: .75rem; width: min(100%,350px); color: var(--muted) }
+.search input { border: none; padding: .6rem 0; color: var(--navy) }
+.empty { text-align: center; padding: 3rem 1rem }
+.empty a { display: inline-block; margin-top: .6rem }
+@media (max-width: 700px) {
+  th,td { padding: .85rem }
+  .toolbar { padding: .85rem }
+}

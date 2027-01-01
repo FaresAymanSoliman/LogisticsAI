@@ -1,0 +1,24 @@
+@base = http://localhost:5281
+@tracking = replace-with-a-tracking-number
+@shipmentId = 1
+
+GET {{base}}/openapi/v1.json
+
+###
+GET {{base}}/api/tracking/{{tracking}}
+
+### Supply a short-lived bearer token in your HTTP client's private environment.
+GET {{base}}/api/dashboard
+Authorization: Bearer {{token}}
+
+###
+GET {{base}}/api/shipments?status=Pending&page=1&size=20
+Authorization: Bearer {{token}}
+
+###
+GET {{base}}/api/shipments/{{shipmentId}}
+Authorization: Bearer {{token}}
+
+### This appends a new prediction to an open test shipment.
+POST {{base}}/api/shipments/{{shipmentId}}/predictions
+Authorization: Bearer {{token}}
