@@ -123,3 +123,7 @@ Admins and managers land on the overview. Review the seven-day activity chart, f
 
 Directory search checks text values case-insensitively and ignores numeric keys and flags. Clearing the search shows all rows.
 
+## Windows development launcher
+
+Run `./Start-Local.ps1 -Initialize` in a dedicated PowerShell session for first setup. It installs missing npm dependencies, builds the API, runs migrations, prompts for the first admin credentials when absent, clears bootstrap variables, and starts the Python, ASP.NET Core and Vite processes on loopback. Startup checks the health, OpenAPI and web endpoints. Later use `./Start-Local.ps1`. Ctrl+C stops the processes launched by this script.
+
