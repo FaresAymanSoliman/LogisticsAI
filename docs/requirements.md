@@ -6,3 +6,9 @@ The [database design](database-design.md) defines the integrity rules. This docu
 
 Use SQL Server with EF Core 11. The initial migration creates eight tables with restrictive foreign keys. All application timestamps use UTC. A filtered unique index for each of shipment, driver and vehicle protects active assignments. Historical rows remain available after release. Development defaults to the LogisticsAI database on Windows LocalDB. Override the connection with `ConnectionStrings__Logistics`.
 
+## Staff accounts
+
+Run the explicit initialization command once to apply migrations and bootstrap the first admin. No default credentials are distributed. Sign in via `POST /api/auth/login` with email and password. Send the returned one-hour token using the Bearer scheme. Each authorized request rechecks account activity and role. Development generates a new signing key on process restart unless configured. Production requires `Jwt__Key`.
+
+Admins can list and create accounts at `/api/users` and use `PUT /api/users/{id}/activation` with `isActive`. Roles are fixed. An admin cannot disable their own account or a driver with an active assignment. Admins can also perform manager operations. Drivers can only work on their current assignment. Login and public lookups share a per-IP rate limit of 30 per minute.
+
