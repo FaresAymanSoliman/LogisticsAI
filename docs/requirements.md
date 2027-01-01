@@ -119,3 +119,7 @@ Dispatch can see the latest risk on the shipment list, review timestamped scores
 
 Admins and managers land on the overview. Review the seven-day activity chart, fleet utilization, status counts and recent shipments. Select a status to open its filtered shipment list. The dashboard refreshes every 30 seconds.
 
+### Search behavior
+
+Directory search checks text values case-insensitively and ignores numeric keys and flags. Clearing the search shows all rows.
+

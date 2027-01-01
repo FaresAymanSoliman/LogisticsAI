@@ -21,8 +21,9 @@ export function Directory<T extends RecordRow>({ session, title, singular, path,
   const [query, setQuery] = useState('')
   const [selected, select] = useState<T | 'new'>()
   const item = selected === 'new' ? undefined : selected
-  const rows = data?.filter(row => Object.values(row).some(v =>
-    typeof v === 'string' && v.toLowerCase().includes(query.toLowerCase().trim())))
+  const term = query.trim().toLowerCase()
+  const rows = data?.filter(row => !term || Object.values<unknown>(row).some(v =>
+    typeof v === 'string' && v.toLowerCase().includes(term)))
   const action = item ? editLabel?.(item) || 'Save changes' : 'Add ' + singular
   return <div className="stack">
     <div className="row"><h1>{title}</h1><button className="primary" onClick={() => select('new')}><Plus />Add {singular}</button></div>
