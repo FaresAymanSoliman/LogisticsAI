@@ -46,3 +46,7 @@ Use the same assignments endpoint on a Delayed shipment with a required reason i
 
 Send status, rowVersion and an optional note to `POST /api/shipments/{id}/status`. A reason is required for Delayed and Cancelled. Dispatch staff and the assigned driver can record Assigned → PickedUp → InTransit → Delivered. InTransit can enter Delayed and resume via InTransit. Dispatch can cancel any nonterminal shipment. Pickup and delivery record actual times. Delivered and Cancelled release the assignment in the same transaction and are terminal.
 
+## Public tracking
+
+`GET /api/tracking/{number}` is anonymous and accepts the full tracking number. The response is limited to the number, current status, two cities, estimated delivery time and ordered public events (status and time). The status Delayed is visible. Notes, reasons, staff, customer details, street addresses and predictions stay private. Treat tracking numbers as private links.
+
