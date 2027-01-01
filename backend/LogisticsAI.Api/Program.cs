@@ -11,6 +11,12 @@ builder.Services.AddDbContext<LogisticsDb>(options =>
 builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
 builder.Services.AddOpenApi();
+builder.Services.AddHttpClient<PredictionService>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Prediction:Url"] ?? "http://127.0.0.1:8010/");
+    client.Timeout = TimeSpan.FromSeconds(3);
+    client.MaxResponseContentBufferSize = 16384;
+});
 builder.Services.AddScoped<ShipmentWorkflow>();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ApiErrors>();

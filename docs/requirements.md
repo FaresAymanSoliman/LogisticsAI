@@ -56,3 +56,7 @@ Run `python ai-service/service.py` for local WSGI inference on 127.0.0.1:8010. T
 
 Reproduce the demo with `python ai-service/train.py`. For real data, use `python ai-service/train.py --csv PATH --output PATH_TO_NEW_MODEL.json` with a chronological UTF-8 CSV containing those four headers plus delayed (1 when actual delivery was later than the original promise, 0 otherwise). Include only completed shipments, exclude cancellations and keep the dataset out of Git. Both outcomes must occur in the first 80%. The last 20% reports a Brier score (mean squared probability error, lower is better). Check calibration and performance by service and route on representative data before operational use. Set LOGISTICS_MODEL to the reviewed JSON and restart. Version strings identify source, feature set and coefficient digest. Use a production WSGI host on a private network for deployment.
 
+## Prediction history
+
+After a shipment is created or edited, the backend attempts inference with a three-second timeout. A failed service call leaves the saved shipment usable and returns predicted=false. Dispatch can request another score on an open shipment with `POST /api/shipments/{id}/predictions`. Invalid scores and stale results are discarded. A failed manual request returns 503. Model results are append-only snapshots and never trigger status changes. The latest recorded score may predate an edit if inference failed. Set `Prediction__Url` to override the local service base URL.
+

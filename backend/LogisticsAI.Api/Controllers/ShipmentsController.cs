@@ -18,7 +18,7 @@ public record ShipmentData(
     DateTimeOffset EstimatedDeliveryDate, string? RowVersion = null);
 
 [ApiController, Route("api/shipments"), Authorize]
-public sealed class ShipmentsController(LogisticsDb db) : ControllerBase
+public sealed class ShipmentsController(LogisticsDb db, PredictionService predictions) : ControllerBase
 {
     private IQueryable<Shipment> Visible()
     {
@@ -41,12 +41,15 @@ public sealed class ShipmentsController(LogisticsDb db) : ControllerBase
                 || x.OriginCity.Contains(term) || x.DestinationCity.Contains(term));
         }
 
+        var dispatch = !User.IsInRole("Driver");
         var total = await query.CountAsync(ct);
         var items = await query.OrderByDescending(s => s.Id).Skip((page - 1) * size).Take(size)
             .Select(s => new
             {
                 s.Id, s.TrackingNumber, customer = s.Customer.FullName, s.OriginCity, s.DestinationCity,
                 s.WeightKg, s.ShippingMethod, s.Status, s.EstimatedDeliveryDate, s.CreatedAt,
+                prediction = s.Predictions.Where(p => dispatch).OrderByDescending(p => p.Id)
+                    .Select(p => new { p.RiskLevel, p.ModelVersion, p.DelayProbability }).FirstOrDefault(),
                 driver = s.Assignments.Where(a => a.ReleasedAt == null).Select(a => a.Driver.User.FullName).FirstOrDefault(),
                 plateNumber = s.Assignments.Where(a => a.ReleasedAt == null).Select(a => a.Vehicle.PlateNumber).FirstOrDefault()
             }).ToListAsync(ct);
@@ -63,6 +66,8 @@ public sealed class ShipmentsController(LogisticsDb db) : ControllerBase
             s.OriginAddress, s.OriginCity, s.DestinationAddress, s.DestinationCity, s.DistanceKm, s.WeightKg,
             s.ShippingMethod, s.Status, s.EstimatedDeliveryDate, s.ActualPickupDate, s.ActualDeliveryDate, s.CreatedAt,
             s.RowVersion,
+            predictions = s.Predictions.Where(p => dispatch).OrderByDescending(p => p.Id)
+                .Select(p => new { p.DelayProbability, p.RiskLevel, p.PredictedAt, p.EstimatedDelayMinutes, p.ModelVersion }),
             history = s.History.OrderByDescending(h => h.Id).Select(h => new
             {
                 h.PreviousStatus, h.NewStatus, h.ChangedAt, note = dispatch ? h.Note : null
@@ -96,8 +101,9 @@ public sealed class ShipmentsController(LogisticsDb db) : ControllerBase
         });
         db.Shipments.Add(shipment);
         await db.SaveChangesAsync(ct);
+        var prediction = await predictions.PredictAsync(shipment, ct);
         return CreatedAtAction(nameof(Detail), new { id = shipment.Id },
-            new { shipment.Id, shipment.TrackingNumber, shipment.RowVersion });
+            new { shipment.Id, shipment.TrackingNumber, shipment.RowVersion, predicted = prediction != null });
     }
 
     [HttpPut("{id:int}"), Authorize(Roles = Access.Dispatch)]
@@ -118,7 +124,20 @@ public sealed class ShipmentsController(LogisticsDb db) : ControllerBase
         shipment.ShippingMethod = input.ShippingMethod!.Value;
         shipment.EstimatedDeliveryDate = input.EstimatedDeliveryDate.UtcDateTime;
         await db.SaveChangesAsync(ct);
-        return Ok(new { shipment.RowVersion });
+        var prediction = await predictions.PredictAsync(shipment, ct);
+        return Ok(new { shipment.RowVersion, predicted = prediction != null });
+    }
+
+    [HttpPost("{id:int}/predictions"), Authorize(Roles = Access.Dispatch)]
+    public async Task<IActionResult> Predict(int id, CancellationToken ct)
+    {
+        var shipment = await db.Shipments.AsNoTracking().SingleOrDefaultAsync(s => s.Id == id, ct);
+        if (shipment == null) return NotFound();
+        if (shipment.Status is ShipmentStatus.Delivered or ShipmentStatus.Cancelled)
+            return Problem(statusCode: 409, detail: "This shipment is closed.");
+        return await predictions.PredictAsync(shipment, ct) is null
+            ? Problem(statusCode: 503, detail: "Prediction unavailable. Refresh the shipment and retry.")
+            : NoContent();
     }
 
     private async Task<IActionResult?> ValidateShipment(ShipmentData input, CancellationToken ct)
