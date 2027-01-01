@@ -355,6 +355,7 @@ Stop the launcher with Ctrl+C. On subsequent starts run `.\Start-Local.ps1`. For
 dotnet test backend
 python -m unittest discover -s ai-service
 npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend test
 npm.cmd --prefix frontend run build
 ```
 

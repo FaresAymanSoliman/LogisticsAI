@@ -138,3 +138,7 @@ Below 851 CSS pixels, use the Menu button in the header to reach every staff pag
 ### High risk drill-down
 
 The High risk tile uses `GET /api/shipments?highRisk=true` to show the same open jobs counted on the dashboard. This filter is limited to dispatch roles.
+
+## Web tests
+
+Run `npm --prefix frontend test` for the Vitest and React Testing Library suite. It uses jsdom with mocked HTTP responses to check tracking privacy, driver permissions in the interface, resource filtering, the risk drill-down and case-insensitive customer search. The backend tests independently verify authorization and data integrity.
