@@ -12,3 +12,7 @@ Run the explicit initialization command once to apply migrations and bootstrap t
 
 Admins can list and create accounts at `/api/users` and use `PUT /api/users/{id}/activation` with `isActive`. Roles are fixed. An admin cannot disable their own account or a driver with an active assignment. Admins can also perform manager operations. Drivers can only work on their current assignment. Login and public lookups share a per-IP rate limit of 30 per minute.
 
+### Runtime maintenance
+
+The API pins Microsoft.Bcl.Cryptography 11.0.1 to resolve the transitive NuGet warning. Deploy ASP.NET Core and .NET runtimes 11.0.1 or later on the 11.0 line as well. See [Microsoft's advisory](https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
+
