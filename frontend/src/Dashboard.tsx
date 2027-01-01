@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowUpRight, Boxes, ChartNoAxesColumn, LayoutDashboard, Plus, Truck } from 'lucide-react'
+import { AlertTriangle, ArrowUpRight, Boxes, ChartNoAxesColumn, Plus, Truck } from 'lucide-react'
 import { label, statuses, useData, type Session, type Status } from './api'
 import { Badge, Notice, RouteLine } from './shared'
 import './dashboard.css'
@@ -11,8 +11,6 @@ type Recent = { items: {
   id: number; originCity: string; destinationCity: string; status: Status; customer: string
   prediction?: { riskLevel: string; modelVersion: string }
 }[] }
-
-export { LayoutDashboard }
 
 export function Dashboard({ session }: { session: Session }) {
   const { data, error } = useData<Summary>('dashboard', session, 30000)

@@ -131,3 +131,7 @@ Run `./Start-Local.ps1 -Initialize` in a dedicated PowerShell session for first 
 
 The client buffers its four numeric and categorical inputs as a small JSON request with a known Content-Length. The local WSGI server needs that length to read the request body. The HTTP test double checks length and field names. For a live smoke test start all three services, create a shipment and verify the model version appears in shipment details, then run prediction again and check both rows.
 
+### Small screens
+
+Below 851 CSS pixels, use the Menu button in the header to reach every staff page. Selecting a page collapses the menu.
+

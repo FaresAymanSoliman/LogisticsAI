@@ -1,19 +1,16 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowRight, LogOut, type LucideIcon } from 'lucide-react'
+import {
+  ArrowRight, ContactRound, IdCard, LayoutDashboard, LogOut, Menu, Package, Truck, Users, X, type LucideIcon,
+} from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
 import { request, type Session } from './api'
-import { Users } from 'lucide-react'
-import { ContactRound } from 'lucide-react'
 import { Customers } from './Customers'
-import { IdCard } from 'lucide-react'
 import { Drivers } from './Drivers'
-import { Truck } from 'lucide-react'
 import { Vehicles } from './Vehicles'
-import { Package } from 'lucide-react'
 import { Shipments } from './Shipments'
-import { Dashboard, LayoutDashboard } from './Dashboard'
+import { Dashboard } from './Dashboard'
 import { Accounts } from './Accounts'
 import { TrackingPage } from './Tracking'
 import { Brand, Field, Form } from './shared'
@@ -37,6 +34,7 @@ function pages(session: Session): Page[] {
 }
 
 function Workspace({ session, logout }: { session: Session; logout: () => void }) {
+  const [menu, setMenu] = useState(false)
   const [hash, setHash] = useState(location.hash)
   useEffect(() => {
     const navigate = () => { setHash(location.hash); window.scrollTo(0, 0) }
@@ -48,10 +46,13 @@ function Workspace({ session, logout }: { session: Session; logout: () => void }
   return <div className="workspace">
     <aside>
       <Brand />
-      <nav>{items.map(({ key, label, icon: Icon }) =>
-        <a key={key} aria-current={active?.key === key ? 'page' : undefined} href={'#' + key}><Icon />{label}</a>
+      <nav id="navigation" className={menu ? 'expanded' : ''}>{items.map(({ key, label, icon: Icon }) =>
+        <a key={key} onClick={() => setMenu(false)} aria-current={active?.key === key ? 'page' : undefined}
+          href={'#' + key}><Icon />{label}</a>
       )}</nav>
       <div className="account"><div><b>{session.fullName}</b><small>{session.role}</small></div>
+        <button className="icon menu" aria-controls="navigation" aria-label="Menu" aria-expanded={menu}
+          onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
         <button className="icon" title="Sign out" aria-label="Sign out" onClick={logout}><LogOut /></button></div>
     </aside>
     <main key={hash}>{active?.content}</main>

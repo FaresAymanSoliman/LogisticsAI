@@ -75,13 +75,16 @@ nav a[aria-current] svg { color: #ff9055 }
 .Delivered { color: #067454; background: #e5f7ef }
 .Delayed { color: #b04010; background: #ffeddc }
 .Cancelled { color: #ae3131; background: #ffe6e6 }
+.menu { display: none }
 @media (max-width: 850px) {
   .workspace { grid-template-columns: 100% }
   aside { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: .9rem; gap: .7rem; position: static; height: auto; align-self: start }
   aside .brand { margin: 0 }
   .account { margin: 0; border: 0; padding: 0 }
   .account > div { display: none }
-  nav { order: 3; width: 100%; overflow: auto; flex-direction: row }
+  .menu { display: inline-flex }
+  nav { display: none; order: 3; width: 100% }
+  nav.expanded { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)) }
   nav a { padding: .75rem }
   .workspace { grid-template-rows: auto 1fr }
 }
