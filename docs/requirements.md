@@ -60,3 +60,7 @@ Reproduce the demo with `python ai-service/train.py`. For real data, use `python
 
 After a shipment is created or edited, the backend attempts inference with a three-second timeout. A failed service call leaves the saved shipment usable and returns predicted=false. Dispatch can request another score on an open shipment with `POST /api/shipments/{id}/predictions`. Invalid scores and stale results are discarded. A failed manual request returns 503. Model results are append-only snapshots and never trigger status changes. The latest recorded score may predate an edit if inference failed. Set `Prediction__Url` to override the local service base URL.
 
+## Reporting
+
+`GET /api/dashboard` returns lifetime totals and status counts, assigned pairs, active drivers and vehicles, open shipments whose latest recorded risk is High, and seven calendar days of creation and delivery counts in UTC. Utilization divides assigned pairs by active resources of each type. Counts are live reads, so concurrent updates can briefly cause differences across metrics.
+
