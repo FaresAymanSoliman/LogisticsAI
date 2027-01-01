@@ -24,3 +24,7 @@ Dispatch staff can list and register customers with `GET` and `POST /api/custome
 
 `GET /api/drivers/accounts` lists unlinked active Driver accounts. Register a profile with `POST /api/drivers`. Account and license must each be unique. `GET /api/drivers` returns profile and account flags plus the current shipment ID. `PUT /api/drivers/{id}` updates phone, license and activation. A driver is available only when both flags are true and no shipment is assigned.
 
+## Vehicles
+
+Dispatch staff use `GET` and `POST /api/vehicles` for the fleet and `PUT /api/vehicles/{id}` for changes. Plates must be unique. Capacity, distance and weight accept positive values with at most two decimal places. Only active, unassigned vehicles are available. Assigned vehicles cannot be edited.
+
