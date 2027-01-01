@@ -28,3 +28,9 @@ Dispatch staff can list and register customers with `GET` and `POST /api/custome
 
 Dispatch staff use `GET` and `POST /api/vehicles` for the fleet and `PUT /api/vehicles/{id}` for changes. Plates must be unique. Capacity, distance and weight accept positive values with at most two decimal places. Only active, unassigned vehicles are available. Assigned vehicles cannot be edited.
 
+## Shipments
+
+`GET /api/shipments` accepts status, search (tracking number, customer or city), page and size (1–100). `GET /api/shipments/{id}` returns the route, customer contact, history, assignments and Base64 rowVersion. Drivers can only see their active shipment, without staff notes or previous assignments.
+
+Dispatch uses `POST /api/shipments` to create a Pending shipment with initial history and a random 96-bit tracking number. Edit a Pending shipment with `PUT /api/shipments/{id}`. Send a future delivery time with a UTC offset. Include the rowVersion from the last detail response on edits, assignments and status changes. Refresh after HTTP 409.
+
