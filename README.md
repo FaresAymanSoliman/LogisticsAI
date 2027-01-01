@@ -1,9 +1,13 @@
 # LogisticsAI 🚚
 ### Intelligent Logistics & Shipment Management System
 
+[Run locally](#-getting-started) · [API and workflows](docs/requirements.md) · [Database design](docs/database-design.md) · [Operator guide](docs/operations.md) · [Verification and branches](docs/verification.md)
+
+**Local MVP.** The included model was trained on simulated shipments. Its scores demonstrate the prediction workflow. Validate a model on representative historical deliveries before using it for planning.
+
 **LogisticsAI** is a smart logistics management platform designed to simplify shipment operations, optimize resource allocation, and improve delivery visibility through AI-powered delay prediction.
 
-The system provides logistics managers with tools to manage shipments, drivers, and vehicles, while allowing customers to track their shipments in real time using a unique tracking number. It also integrates a machine learning component to estimate the probability of delivery delays and support better operational decisions.
+The system provides logistics managers with tools to manage shipments, drivers, and vehicles, while allowing customers to track their latest recorded shipment status using a unique tracking number. It also integrates a machine learning component to estimate the probability of delivery delays and support better operational decisions.
 
 ---
 
@@ -228,15 +232,15 @@ The backend acts as the central application layer, enforcing business rules and 
 
 ## 🛠️ Technology Stack
 
-The following technologies represent the planned project stack. Exact versions and final implementation choices should be documented as development progresses.
+The MVP uses the repository's original .NET solution and SQL Server schema. The React client and Python service run alongside the API.
 
 | Layer | Technology |
 |---|---|
-| Frontend | React.js |
-| Backend | C# / ASP.NET Core Web API |
+| Frontend | React 19, TypeScript, Vite 8 |
+| Backend | C# / ASP.NET Core 11 Web API |
 | Database | Microsoft SQL Server |
-| ORM | Entity Framework Core |
-| AI / Machine Learning | Python |
+| ORM | Entity Framework Core 11 |
+| AI / Machine Learning | Python 3.11+ standard library, logistic regression |
 | API Communication | REST API |
 | Authentication | JWT-based authentication |
 | Version Control | Git & GitHub |
@@ -284,42 +288,15 @@ One of the main components of LogisticsAI is its machine learning-based delivery
 
 Predict the likelihood that a shipment will be delivered later than its estimated delivery time.
 
-### Potential Input Features
+### Model inputs and output
 
-The model may use features such as:
+The Python service uses distance, weight, shipping method and promised delivery hours. It returns a probability, Low/Medium/High risk and a version. The API records the UTC timestamp. Estimated delay minutes remain null. See [training and verification](docs/requirements.md#python-model).
 
-- Shipment distance.
-- Shipment weight.
-- Shipping method.
-- Origin and destination information.
-- Historical delivery performance.
-- Previous delay patterns.
-- Other relevant operational features, depending on dataset availability.
+### Prediction workflow
 
-### Prediction Output
-
-| Output | Description |
-|---|---|
-| Delay Probability | Probability between 0 and 1. |
-| Risk Level | Low, Medium, or High. |
-| Estimated Delay | Predicted delay duration in minutes, if supported by the model. |
-| Model Version | Identifies the model used to generate the prediction. |
-| Prediction Timestamp | Records when the prediction was generated. |
-
-### Prediction Workflow
-
-1. A shipment is created or reaches a prediction-triggering event.
-2. The backend collects the required shipment features.
-3. The AI service receives the input data.
-4. The trained model generates a prediction.
-5. The prediction is returned to the backend.
-6. The prediction is stored in the database.
-7. The dashboard displays the predicted risk level.
-
-AI predictions support decision-making and do not automatically change the shipment's actual status.
+Shipment creation and edits trigger a prediction attempt after the shipment commits. Dispatch can request additional estimates. The API validates each result, checks the shipment version again and stores a new history row. A service outage leaves the shipment available. A predicted risk never changes its delivery status.
 
 ---
-
 ## 📏 Business Rules
 
 The system enforces several important operational rules:
@@ -342,172 +319,53 @@ The system enforces several important operational rules:
 
 ## ⚙️ Getting Started
 
-The following instructions describe the expected local development setup. They will become fully reproducible once the source code, configuration files, and AI service are committed.
+Use Windows PowerShell or PowerShell 7 from the repository root. Install Git, .NET SDK 11, SQL Server LocalDB (or configure a SQL Server database), Node.js 24 with npm and Python 3.11 or later. Use a serviced .NET 11 runtime, at least 11.0.1. See the [runtime advisory](https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
 
-### Prerequisites
-
-Install the following tools:
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/)
-- [Visual Studio](https://visualstudio.microsoft.com/) or [Visual Studio Code](https://code.visualstudio.com/)
-- [.NET SDK](https://dotnet.microsoft.com/download)
-- [Microsoft SQL Server](https://www.microsoft.com/en-us/sql-server)
-- [SQL Server Management Studio](https://learn.microsoft.com/en-us/ssms/)
-- [Python](https://www.python.org/)
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/LogisticsAI.git
-cd LogisticsAI
+```powershell
+.\Start-Local.ps1 -Initialize
 ```
 
-### 2. Backend Setup
+Enter the first administrator email and a unique 12–128 character password when prompted. Initialization migrates the configured database and creates an admin only when none exists. Open [the web client](http://localhost:5173/), then choose **Staff sign in**. No credentials are included in the repository.
 
-Navigate to the backend directory:
+Stop the launcher with Ctrl+C. On subsequent starts run `.\Start-Local.ps1`. For separate terminals, alternative SQL Server configuration and deployment notes, see the [operator guide](docs/operations.md).
 
-```bash
-cd backend
-```
+### Optional sample data
 
-Restore dependencies:
+After initialization, [import the development examples](docs/operations.md#sample-data) to populate the dashboard with fictional customers, driver profiles, vehicles and shipments across all seven statuses. Use a separate terminal while the Python service is running to get risk scores for open shipments.
 
-```bash
-dotnet restore
-```
+### First shipment
 
-Configure the SQL Server connection string in the appropriate application configuration or environment variables.
-
-Apply database migrations:
-
-```bash
-dotnet ef database update
-```
-
-Run the API:
-
-```bash
-dotnet run
-```
-
-### 3. Frontend Setup
-
-Navigate to the frontend directory:
-
-```bash
-cd frontend
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-### 4. AI Service Setup
-
-Navigate to the AI service directory:
-
-```bash
-cd ai-service
-```
-
-Create and activate a Python virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Start the AI service using its configured entry point.
-
-> **Note:** Directory names, migration commands, API configuration, and service startup commands should be adjusted to match the actual repository implementation.
-
----
+1. In **Staff accounts**, create a user with the Driver role. Link that account in **Drivers** with a license and phone.
+2. Add a vehicle with sufficient capacity and register a customer.
+3. In **Shipments**, create a job with a future estimated delivery. Copy its tracking number, review the demo prediction and assign a driver and vehicle.
+4. Use an independent browser session to track the code on the public page. Sign in as the driver to confirm pickup, start transit and confirm delivery.
+5. To try reassignment, report a delay while in transit. Dispatch can replace resources with a reason. Resume transit before delivery.
 
 ## 📁 Project Structure
 
-Proposed repository structure:
-
-```text
-LogisticsAI/
-│
-├── frontend/
-│   ├── public/
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── services/
-│       ├── hooks/
-│       ├── context/
-│       └── assets/
-│
-├── backend/
-│   ├── Controllers/
-│   ├── Models/
-│   ├── DTOs/
-│   ├── Services/
-│   ├── Repositories/
-│   ├── Data/
-│   ├── Middleware/
-│   └── Migrations/
-│
-├── ai-service/
-│   ├── models/
-│   ├── datasets/
-│   ├── notebooks/
-│   ├── preprocessing/
-│   ├── training/
-│   ├── prediction/
-│   └── requirements.txt
-│
-├── docs/
-│   ├── requirements/
-│   ├── diagrams/
-│   ├── database/
-│   └── architecture/
-│
-├── .gitignore
-└── README.md
-```
-
----
+| Path | Responsibility |
+|---|---|
+| [backend/LogisticsAI.Core](backend/LogisticsAI.Core) | Entities, enums and status rules |
+| [backend/LogisticsAI.Infrastructure](backend/LogisticsAI.Infrastructure) | EF Core mappings and SQL Server migrations |
+| [backend/LogisticsAI.Api](backend/LogisticsAI.Api) | Controllers, JWT access, transactional workflows and model client |
+| [backend/LogisticsAI.Tests](backend/LogisticsAI.Tests) | HTTP and database integration tests |
+| [frontend/src](frontend/src) | React tracking, dashboard and role-specific workspaces |
+| [ai-service](ai-service) | Python training, model artifact, inference and tests |
+| [docs](docs) | Design, behavior, verification and operations |
 
 ## 🧪 Testing
 
-Testing is essential to ensure that shipment operations remain reliable and consistent.
+```powershell
+dotnet test backend
+python -m unittest discover -s ai-service
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run build
+```
 
-Important test scenarios include:
-
-- User authentication and authorization.
-- Shipment creation and validation.
-- Valid and invalid status transitions.
-- Initial shipment assignment.
-- Driver and vehicle availability validation.
-- Vehicle capacity validation.
-- Shipment reassignment.
-- Concurrent assignment attempts.
-- Assignment history preservation.
-- Automatic assignment release after delivery or cancellation.
-- Public tracking data privacy.
-- AI prediction output validation.
-
-Database integration tests should verify that no driver, vehicle, or shipment can have more than one active assignment.
+The SQL Server tests create and remove test databases with unique names. They require LocalDB or a dedicated test instance configured via `LOGISTICS_TEST_SQL`. See the [test matrix](docs/requirements.md#integration-coverage) for details. The [HTTP examples](backend/LogisticsAI.Api/LogisticsAI.Api.http) accompany the development [OpenAPI document](http://localhost:5281/openapi/v1.json).
 
 ---
-
 ## 🔮 Future Improvements
 
 Potential future enhancements include:
@@ -553,8 +411,4 @@ A license should be added before public distribution. Until then, all rights are
 
 ## 👨‍💻 Project Status
 
-<ins>Development in Progress</ins>
-
-LogisticsAI is being developed as a software engineering project, with a focus on practical logistics management, database integrity, scalable backend architecture, and AI-powered predictive analytics.
-
-**Built with a combination of software engineering principles, modern web technologies, and machine learning.**
+The [ten database-design milestones](docs/database-design.md#11-implementation-milestones) are implemented for local development. Production deployment and model validation on real operational data remain separate work. Keep each feature and fix on its own branch and document its verification steps.

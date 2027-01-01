@@ -2,4 +2,5 @@
   <Project Path="LogisticsAI.Api/LogisticsAI.Api.csproj" />
   <Project Path="LogisticsAI.Core/LogisticsAI.Core.csproj" />
   <Project Path="LogisticsAI.Infrastructure/LogisticsAI.Infrastructure.csproj" />
+  <Project Path="LogisticsAI.Tests/LogisticsAI.Tests.csproj" />
 </Solution>

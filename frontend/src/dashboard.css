@@ -1,0 +1,41 @@
+.overview { gap: 1.4rem }
+.metrics, .reports { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.15rem }
+.reports { grid-template-columns: 1.7fr 1fr }
+.metric, .utilization, .recent { color: var(--navy) }
+.metric { padding: 1.25rem; display: grid; gap: .9rem }
+.metric:hover, .distribution a:hover { border-color: #a4b9dd; background: #fafcff }
+.metric .row { gap: .3rem; color: var(--muted); font-size: .88rem }
+.metric span, .legend, .legend span { display: flex; gap: .6rem; align-items: center }
+.metric span svg { color: var(--blue) }
+.metric:nth-child(3) span svg { color: #d65c2b }
+.metric:nth-child(4) span svg { color: #8656c9 }
+.metric strong { font-size: 2.3rem; line-height: 1; letter-spacing: -.05em }
+.legend { gap: 1.5rem; font-size: .81rem; color: var(--muted); font-weight: 650 }
+.legend span:before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--blue) }
+.legend span:last-child:before, .bars > div:last-child { background: #22aa98 }
+.chart { display: grid; grid-template-columns: repeat(7,1fr); margin-top: .8rem; background: repeating-linear-gradient(#e7ebf3 0 1px, transparent 1px 36px) }
+.day { text-align: center }
+.bars { height: 145px; display: flex; justify-content: center; align-items: end; gap: 5% }
+.bars > div { min-height: 2px; background: var(--blue); width: 26%; max-width: 26px; border-radius: 4px 4px 0 0; position: relative }
+.bars b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: .72rem }
+.day small { margin-top: .75rem }
+.utilization { padding-top: .4rem; font-size: .9rem }
+.utilization progress { width: 100%; height: 10px; accent-color: var(--blue); margin-top: .6rem }
+.distribution { display: grid; grid-template-columns: repeat(7,1fr); gap: .5rem }
+.distribution a { padding: .55rem; font-size: 1.25rem; color: var(--navy); border-radius: 9px; font-weight: 800 }
+.distribution small { margin-bottom: .4rem }
+.recent { padding-top: .9rem; border-top: 1px solid var(--line) }
+@media (max-width: 1120px) {
+  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .distribution { grid-template-columns: repeat(4,minmax(0,1fr)) }
+}
+@media (max-width: 970px) {
+  .reports { grid-template-columns: minmax(0,1fr) }
+}
+@media (max-width: 600px) {
+  .metrics { gap: .7rem }
+  .metric { padding: .95rem }
+  .metric .row > svg { display: none }
+  .distribution { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .day small { font-size: .73rem }
+}

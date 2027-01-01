@@ -1,0 +1,52 @@
+.public { min-height: 100dvh; background: #fff; padding: 0 max(5%, (100% - 1240px) / 2) 4rem }
+.public header { padding: 1.6rem 0 }
+.public header button { padding: .65rem .95rem }
+.hero {
+  display: grid; align-items: center; grid-template-columns: 55% 45%; min-height: min(58vh,540px);
+  background: linear-gradient(114deg, #f3f7ff 15%, #dfebff); padding: 3.6rem 3% 3.6rem 6%;
+  border-radius: 28px; overflow: hidden;
+}
+.eyebrow { display: flex; align-items: center; gap: .65rem; color: #2350ac; font-size: .78rem; text-transform: uppercase; letter-spacing: .15em; font-weight: 850 }
+.eyebrow span { width: 26px; height: 3px; background: currentColor }
+.hero h1 { margin: 1.2rem 0; font-size: clamp(3rem,5.25vw,5rem); line-height: 1.05; letter-spacing: -.064em; max-width: 10em }
+.hero h1 span { color: var(--accent) }
+.hero p { max-width: 26em; font-size: 1.1rem; color: #4e627f }
+.lookup { margin-top: 2rem; display: flex; gap: .7rem; padding: .55rem .55rem .55rem 1.2rem; background: white; box-shadow: 0 8px 25px #15397712; border: 1px solid #dde4f2; border-radius: 15px; align-items: center; max-width: 540px }
+.lookup input { border: 0; padding-left: 0; outline: none }
+.lookup:focus-within { border-color: #589bf5 }
+.lookup > svg { color: var(--muted); width: 23px; height: 23px }
+.lookup button { padding: 1rem 1.45rem; font-size: 1rem }
+.parcel { width: 100%; height: auto; overflow: visible }
+.compact { min-height: auto; grid-template-columns: 1fr; padding-block: 2.2rem }
+.compact .parcel, .compact .eyebrow, .compact p { display: none }
+.compact .lookup { margin-top: 1rem }
+.compact h1 { font-size: 2rem; margin: 0; max-width: none }
+.faq { display: grid; grid-template-columns: 32% 1fr; padding: 3.5rem 6% 0 }
+.faq h2 { font-size: 1.55rem; letter-spacing: -.04em; padding: .75rem 0 }
+details { border-bottom: 1px solid var(--line) }
+summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 1.15rem 0; font-weight: 730; gap: 1rem }
+summary::-webkit-details-marker { display: none }
+details[open] svg { transform: rotate(180deg) }
+details p { padding-bottom: 1rem }
+.result { margin: 1.5rem 0; padding: 2rem 6%; display: grid; gap: 1rem; overflow-wrap: anywhere }
+.result .route { font-size: 1.4rem }
+.result ol { list-style: none; padding: 0 0 0 .5rem; margin: .5rem 0 0 }
+.result li { border-left: 2px solid var(--line); position: relative; padding: 0 0 1.5rem 1.6rem }
+.result li:last-child { border-color: transparent; padding-bottom: 0 }
+.result li:before { content: ''; background: #b9c7dc; width: .85rem; height: .85rem; border-radius: 50%; position: absolute; left: calc(-.425rem - 1px); top: .3rem }
+.result li:first-child:before { background: var(--blue); box-shadow: 0 0 0 5px #e6eeff }
+@media (max-width: 760px) {
+  .hero, .faq { grid-template-columns: minmax(0, 1fr); padding: 2.2rem 1.3rem 1rem }
+  .hero { border-radius: 18px }
+  .parcel { width: min(70%,270px); margin: 1rem auto 0 }
+  .lookup { margin-top: 1.2rem; padding: .4rem .4rem .4rem .9rem }
+  .lookup > svg { display: none }
+  .lookup button { padding: .8rem }
+  .public .brand { font-size: 1.15rem }
+  .public header button { padding: .55rem; font-size: .82rem }
+  .public header { padding: 1rem 0 }
+  .hero p { font-size: 1rem }
+  .hero h1 { font-size: clamp(2.4rem,10vw,3.2rem) }
+  .compact { padding-block: 1.4rem }
+  .compact h1 { font-size: 1.6rem }
+}
