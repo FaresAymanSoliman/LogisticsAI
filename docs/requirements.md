@@ -95,3 +95,7 @@ Dispatch can create, find and update a recipient from Customers. Register a cust
 
 The Drivers screen links eligible accounts, updates profile status and displays a link to the active shipment when a driver is occupied.
 
+### Vehicle directory
+
+The Vehicles screen shows capacity, availability and active jobs. Editing is offered for unassigned vehicles only.
+
