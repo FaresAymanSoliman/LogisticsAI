@@ -1,0 +1,91 @@
+* { box-sizing: border-box }
+:root {
+  font-family: 'Manrope Variable', system-ui, sans-serif;
+  font-size: 15px;
+  background: #f4f6fa;
+  color: #172b49;
+  --navy: #112749;
+  --muted: #5e6d84;
+  --line: #dfe5ed;
+  --blue: #1857d3;
+  --accent: #ff783d;
+}
+body, h1, h2, h3, p { margin: 0 }
+h1 { font-size: clamp(1.65rem, 3vw, 2.15rem); letter-spacing: -.045em; line-height: 1.2 }
+h2 { font-size: 1.2rem; letter-spacing: -.025em }
+p { color: var(--muted); line-height: 1.6 }
+small { display: block; font-weight: 550; font-size: .83rem; color: var(--muted); margin-top: .2rem }
+svg { width: 19px; height: 19px; flex: none }
+button, input, select, textarea { color: inherit; font: inherit }
+button, a { -webkit-tap-highlight-color: transparent }
+button, .button {
+  cursor: pointer; text-decoration: none; border-radius: 9px; padding: .72rem 1rem;
+  border: 1px solid var(--line); background: white; color: var(--navy); font-size: .92rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font-weight: 750;
+}
+button:hover, .button:hover { border-color: #96a7c1 }
+button:disabled { opacity: .55; cursor: default }
+.primary { background: var(--blue); border-color: transparent; color: white }
+.primary:hover { background: #1048b5 }
+.icon { border: 0; padding: .6rem; color: inherit; background: none }
+.icon:hover { background: #899bb62b }
+a { text-decoration: none; color: var(--blue); font-weight: 700 }
+:focus-visible { outline: 3px solid #589bf5; outline-offset: 2px }
+form, label, .stack { display: grid; gap: 1.15rem; align-content: start; min-width: 0 }
+label { font-size: .88rem; font-weight: 700; gap: .45rem }
+input, select, textarea {
+  width: 100%; padding: .76rem; min-width: 0; border: 1px solid #cbd4e1;
+  background: white; font-size: .95rem; font-weight: 500; border-radius: 8px;
+}
+form .primary { justify-self: start }
+.error { background: #fff1ee; color: #ae3222; border-radius: 8px; padding: .85rem }
+.card, dialog { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; min-width: 0 }
+dialog { width: min(94vw, 530px); color: inherit; max-height: 90dvh }
+dialog::backdrop { background: #0c1d3b75; backdrop-filter: blur(3px) }
+dialog header { margin-bottom: 1.3rem }
+.welcome { min-height: 100dvh; display: grid; place-items: center; padding: 2rem }
+.login { width: min(100%, 405px); padding: 2.25rem }
+.login h1 { margin: 2rem 0 }
+.login .primary { width: 100% }
+.brand { display: inline-flex; align-items: center; font-size: 1.4rem; font-weight: 850; letter-spacing: -.055em }
+.brand > span:last-child { color: var(--accent) }
+.mark { display: grid; place-items: center; background: var(--accent); color: white; border-radius: 10px; width: 37px; height: 37px; margin-right: .65rem }
+.mark svg { width: 25px; height: 25px }
+.workspace { display: grid; grid-template-columns: 235px minmax(0,1fr); min-height: 100dvh }
+aside { background: var(--navy); color: white; display: flex; flex-direction: column; padding: 2rem 1.1rem; gap: 3rem; position: sticky; top: 0; height: 100dvh }
+aside .brand { margin-left: .6rem }
+nav { display: flex; flex-direction: column; gap: .45rem }
+nav a { display: flex; align-items: center; gap: .8rem; padding: .95rem; border-radius: 9px; color: #c0cce0; font-size: .94rem; white-space: nowrap }
+nav a:hover { background: #ffffff0d }
+nav a[aria-current] { color: white; background: #ffffff18 }
+nav a[aria-current] svg { color: #ff9055 }
+.account { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #ffffff30; margin-top: auto; padding: 1rem .6rem 0; overflow-wrap: anywhere }
+.account small { color: #c0cce0 }
+.workspace main { width: 100%; min-width: 0; max-width: 1540px; margin: 0 auto; padding: clamp(1rem, 3vw, 3.2rem) }
+.row { display: flex; align-items: center; justify-content: space-between; gap: .85rem; flex-wrap: wrap }
+.row > div, .stack > * { min-width: 0; overflow-wrap: anywhere }
+.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem }
+.route, .badge { display: inline-flex; align-items: center; gap: .5rem; font-weight: 750 }
+.route svg { color: #8093ac; width: 15px }
+.badge { border-radius: 20px; padding: .34rem .7rem; background: #f0f3f8; color: #51617a; font-size: .79rem; white-space: nowrap }
+.badge i { width: 6px; height: 6px; background: currentColor; border-radius: 50% }
+.Assigned, .InTransit { color: var(--blue); background: #e8f0ff }
+.PickedUp { color: #7544c4; background: #f3edff }
+.Delivered { color: #067454; background: #e5f7ef }
+.Delayed { color: #b04010; background: #ffeddc }
+.Cancelled { color: #ae3131; background: #ffe6e6 }
+@media (max-width: 850px) {
+  .workspace { grid-template-columns: 100% }
+  aside { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: .9rem; gap: .7rem; position: static; height: auto; align-self: start }
+  aside .brand { margin: 0 }
+  .account { margin: 0; border: 0; padding: 0 }
+  .account > div { display: none }
+  nav { order: 3; width: 100%; overflow: auto; flex-direction: row }
+  nav a { padding: .75rem }
+  .workspace { grid-template-rows: auto 1fr }
+}
+@media (max-width: 520px) {
+  .card, dialog { padding: 1.15rem }
+  .pair { grid-template-columns: 1fr }
+  .welcome { padding: 1rem }
+}
