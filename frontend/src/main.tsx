@@ -5,6 +5,8 @@ import '@fontsource-variable/manrope'
 import './style.css'
 import { request, type Session } from './api'
 import { Users } from 'lucide-react'
+import { ContactRound } from 'lucide-react'
+import { Customers } from './Customers'
 import { Accounts } from './Accounts'
 import { TrackingPage } from './Tracking'
 import { Brand, Field, Form } from './shared'
@@ -12,6 +14,8 @@ import { Brand, Field, Form } from './shared'
 type Page = { key: string; label: string; icon: LucideIcon; content: React.ReactNode }
 function pages(session: Session): Page[] {
   const items: Page[] = []
+  if (session.role !== 'Driver')
+    items.push({ key: 'customers', label: 'Customers', icon: ContactRound, content: <Customers session={session} /> })
   if (session.role === 'Admin')
     items.push({ key: 'accounts', label: 'Staff accounts', icon: Users, content: <Accounts session={session} /> })
   return items

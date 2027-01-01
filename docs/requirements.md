@@ -87,3 +87,7 @@ Visitors enter a tracking number on the home page. The screen requests an update
 
 Admins can search by staff name, email or role, add accounts with a minimum 12-character password, and confirm access changes. Create the Driver account before registering a driver profile.
 
+### Customer directory
+
+Dispatch can create, find and update a recipient from Customers. Register a customer before creating their first shipment.
+
