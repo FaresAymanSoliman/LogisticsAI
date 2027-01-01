@@ -79,3 +79,7 @@ After a shipment is created or edited, the backend attempts inference with a thr
 
 The React 19 client uses strict TypeScript, Vite and a same-origin /api proxy. Navigation uses URL fragments. Sign-in stores the token in memory and clears it on logout, expiry or a 401 response. Reloading signs you out. The API enforces access regardless of which screens are visible. Fonts and icons are bundled locally.
 
+### Tracking screen
+
+Visitors enter a tracking number on the home page. The screen requests an update every 30 seconds, displays events newest first in local time and supports manual refresh. The staff sign-in link opens a separate form.
+

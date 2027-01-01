@@ -4,6 +4,7 @@ import { ArrowRight, LogOut, type LucideIcon } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
 import { request, type Session } from './api'
+import { TrackingPage } from './Tracking'
 import { Brand, Field, Form } from './shared'
 
 type Page = { key: string; label: string; icon: LucideIcon; content: React.ReactNode }
@@ -34,6 +35,7 @@ function Workspace({ session, logout }: { session: Session; logout: () => void }
 }
 
 function App() {
+  const [staff, setStaff] = useState(false)
   const [session, setSession] = useState<Session>()
   function logout() { setSession(undefined); location.hash = '' }
   useEffect(() => {
@@ -43,12 +45,14 @@ function App() {
     return () => { window.clearTimeout(timeout); window.removeEventListener('session-end', logout) }
   }, [session])
   if (session) return <Workspace session={session} logout={logout} />
+  if (!staff) return <TrackingPage signIn={() => setStaff(true)} />
   return <main className="welcome"><section className="login card">
     <Brand /><h1>Staff sign in</h1>
     <Form action={<>Sign in <ArrowRight /></>} submit={async data => setSession(await request<Session>('auth/login', undefined, data))}>
       <Field name="email" title="Work email" type="email" max={255} />
       <Field name="password" title="Password" type="password" max={128} />
     </Form>
+    <button className="back" onClick={() => setStaff(false)}>Back to tracking</button>
   </section></main>
 }
 

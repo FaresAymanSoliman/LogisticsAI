@@ -46,6 +46,7 @@ dialog header { margin-bottom: 1.3rem }
 .welcome { min-height: 100dvh; display: grid; place-items: center; padding: 2rem }
 .login { width: min(100%, 405px); padding: 2.25rem }
 .login h1 { margin: 2rem 0 }
+.back { width: 100%; margin-top: .7rem; border: none }
 .login .primary { width: 100% }
 .brand { display: inline-flex; align-items: center; font-size: 1.4rem; font-weight: 850; letter-spacing: -.055em }
 .brand > span:last-child { color: var(--accent) }
