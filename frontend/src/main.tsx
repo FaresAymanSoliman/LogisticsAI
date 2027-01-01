@@ -11,6 +11,8 @@ import { IdCard } from 'lucide-react'
 import { Drivers } from './Drivers'
 import { Truck } from 'lucide-react'
 import { Vehicles } from './Vehicles'
+import { Package } from 'lucide-react'
+import { Shipments } from './Shipments'
 import { Accounts } from './Accounts'
 import { TrackingPage } from './Tracking'
 import { Brand, Field, Form } from './shared'
@@ -18,6 +20,8 @@ import { Brand, Field, Form } from './shared'
 type Page = { key: string; label: string; icon: LucideIcon; content: React.ReactNode }
 function pages(session: Session): Page[] {
   const items: Page[] = []
+  items.push({ key: 'shipments', label: session.role === 'Driver' ? 'My assignment' : 'Shipments',
+    icon: Package, content: <Shipments session={session} /> })
   if (session.role !== 'Driver')
     items.push({ key: 'customers', label: 'Customers', icon: ContactRound, content: <Customers session={session} /> })
   if (session.role !== 'Driver')

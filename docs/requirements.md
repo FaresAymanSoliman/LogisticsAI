@@ -99,3 +99,7 @@ The Drivers screen links eligible accounts, updates profile status and displays 
 
 The Vehicles screen shows capacity, availability and active jobs. Editing is offered for unassigned vehicles only.
 
+### Shipment workspace
+
+Search the paginated list by route, tracking number or customer and filter by status. Select a shipment for addresses, contact details, history and a selectable tracking code. Dispatch can create and edit Pending jobs. Drivers see only their current job. Datetimes use the browser's time zone.
+
