@@ -19,8 +19,15 @@ public sealed class ShipmentWorkflow(LogisticsDb db)
         string? note, int actor, CancellationToken ct) =>
         MutateAsync(id, version, null, async (shipment, current) =>
         {
-            if (shipment.Status != ShipmentStatus.Pending || current != null)
-                throw new WorkflowError(409, "Only pending shipments can be assigned.");
+            if (shipment.Status == ShipmentStatus.Delayed && current != null)
+            {
+                if (string.IsNullOrWhiteSpace(note))
+                    throw new WorkflowError(400, "Explain why the assignment is changing.");
+                if (current.DriverId == driverId && current.VehicleId == vehicleId)
+                    throw new WorkflowError(400, "Choose a different driver or vehicle.");
+            }
+            else if (shipment.Status != ShipmentStatus.Pending || current != null)
+                throw new WorkflowError(409, "Only pending or delayed shipments can be assigned.");
 
             var vehicle = await db.Vehicles.SingleOrDefaultAsync(v => v.Id == vehicleId && v.IsActive, ct);
             if (vehicle == null || !await db.Drivers.AnyAsync(d =>
@@ -28,16 +35,25 @@ public sealed class ShipmentWorkflow(LogisticsDb db)
                 throw new WorkflowError(409, "Choose an active driver and vehicle.");
             if (vehicle.CapacityKg < shipment.WeightKg)
                 throw new WorkflowError(400, "Shipment weight exceeds vehicle capacity.");
-            if (await db.ShipmentAssignments.AnyAsync(a => a.ReleasedAt == null &&
+            if (await db.ShipmentAssignments.AnyAsync(a => a.ReleasedAt == null && a.ShipmentId != id &&
                 (a.DriverId == driverId || a.VehicleId == vehicleId), ct))
                 throw new WorkflowError(409, "This driver or vehicle is already assigned. Refresh and try again.");
 
             var now = DateTime.UtcNow;
-            Record(shipment, ShipmentStatus.Assigned, actor, now, null);
+            if (current == null)
+                Record(shipment, ShipmentStatus.Assigned, actor, now, null);
+            else
+            {
+                // Release before inserting to satisfy the filtered indexes. The outer transaction
+                // rolls back both writes on failure. Touch the shipment to advance rowversion.
+                current.ReleasedAt = now;
+                db.Entry(shipment).Property(s => s.Status).IsModified = true;
+                await db.SaveChangesAsync(ct);
+            }
             shipment.Assignments.Add(new ShipmentAssignment
             {
                 DriverId = driverId, VehicleId = vehicleId, AssignedByUserId = actor, AssignedAt = now,
-                Note = note?.Trim()
+                ReplacesAssignmentId = current?.Id, Note = note?.Trim()
             });
         }, ct);
 

@@ -38,3 +38,7 @@ Dispatch uses `POST /api/shipments` to create a Pending shipment with initial hi
 
 Use `POST /api/shipments/{id}/assignments` with driverId, vehicleId, rowVersion and an optional note. The API checks the shipment state, active resources, current usage and weight in a serializable transaction. The new assignment, Assigned status and history commit together. Capacity errors return 400. Allocation conflicts, stale updates and SQL deadlocks return 409.
 
+## Delayed reassignment
+
+Use the same assignments endpoint on a Delayed shipment with a required reason in note. Change one or both resources. The original pair can stay on the job without calling this endpoint. The previous row closes before insertion, and the new row references it. The shipment version advances, while status stays Delayed and no status event is added.
+
