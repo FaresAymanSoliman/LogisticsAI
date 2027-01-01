@@ -1,7 +1,7 @@
 # LogisticsAI 🚚
 ### Intelligent Logistics & Shipment Management System
 
-[Run locally](#-getting-started) · [API and workflows](docs/requirements.md) · [Database design](docs/database-design.md) · [Operator guide](docs/operations.md)
+[Run locally](#-getting-started) · [API and workflows](docs/requirements.md) · [Database design](docs/database-design.md) · [Operator guide](docs/operations.md) · [Verification and branches](docs/verification.md)
 
 **Local MVP.** The included model was trained on simulated shipments. Its scores demonstrate the prediction workflow. Validate a model on representative historical deliveries before using it for planning.
 
