@@ -124,8 +124,11 @@ public sealed class ApiFixture : IAsyncLifetime
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
+            Assert.InRange(request.Content!.Headers.ContentLength ?? 0, 1, 4096);
             var input = await request.Content!.ReadFromJsonAsync<JsonElement>(ct);
             Assert.Equal(4, input.EnumerateObject().Count());
+            Assert.True(input.GetProperty("distanceKm").GetDouble() > 0);
+            Assert.True(input.GetProperty("weightKg").GetDouble() > 0);
             Assert.True(input.GetProperty("promisedHours").GetDouble() > 0);
             return Response == null ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable)
                 : new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(Response) };

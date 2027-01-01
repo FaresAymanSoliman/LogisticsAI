@@ -1,4 +1,5 @@
 using System.Data;
+using System.Text;
 using System.Text.Json;
 using LogisticsAI.Core.Entities;
 using LogisticsAI.Core.Enums;
@@ -18,11 +19,14 @@ public sealed class PredictionService(HttpClient http, LogisticsDb db, ILogger<P
         Score? score;
         try
         {
-            using var response = await http.PostAsJsonAsync("predict", new
+            // WSGI reads CONTENT_LENGTH. Buffer this small JSON payload to avoid chunked transfer.
+            var payload = JsonSerializer.Serialize(new
             {
                 shipment.DistanceKm, shipment.WeightKg, shippingMethod = shipment.ShippingMethod.ToString(),
                 promisedHours = (shipment.EstimatedDeliveryDate - shipment.CreatedAt).TotalHours
-            }, ct);
+            }, JsonSerializerOptions.Web);
+            using var content = new StringContent(payload, Encoding.UTF8, "application/json");
+            using var response = await http.PostAsync("predict", content, ct);
             response.EnsureSuccessStatusCode();
             score = await response.Content.ReadFromJsonAsync<Score>(ct);
         }

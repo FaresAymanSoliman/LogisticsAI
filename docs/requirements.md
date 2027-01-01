@@ -127,3 +127,7 @@ Directory search checks text values case-insensitively and ignores numeric keys 
 
 Run `./Start-Local.ps1 -Initialize` in a dedicated PowerShell session for first setup. It installs missing npm dependencies, builds the API, runs migrations, prompts for the first admin credentials when absent, clears bootstrap variables, and starts the Python, ASP.NET Core and Vite processes on loopback. Startup checks the health, OpenAPI and web endpoints. Later use `./Start-Local.ps1`. Ctrl+C stops the processes launched by this script.
 
+### Prediction transport verification
+
+The client buffers its four numeric and categorical inputs as a small JSON request with a known Content-Length. The local WSGI server needs that length to read the request body. The HTTP test double checks length and field names. For a live smoke test start all three services, create a shipment and verify the model version appears in shipment details, then run prediction again and check both rows.
+
