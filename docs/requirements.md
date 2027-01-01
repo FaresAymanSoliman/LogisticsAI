@@ -42,3 +42,7 @@ Use `POST /api/shipments/{id}/assignments` with driverId, vehicleId, rowVersion 
 
 Use the same assignments endpoint on a Delayed shipment with a required reason in note. Change one or both resources. The original pair can stay on the job without calling this endpoint. The previous row closes before insertion, and the new row references it. The shipment version advances, while status stays Delayed and no status event is added.
 
+## Status transitions
+
+Send status, rowVersion and an optional note to `POST /api/shipments/{id}/status`. A reason is required for Delayed and Cancelled. Dispatch staff and the assigned driver can record Assigned → PickedUp → InTransit → Delivered. InTransit can enter Delayed and resume via InTransit. Dispatch can cancel any nonterminal shipment. Pickup and delivery record actual times. Delivered and Cancelled release the assignment in the same transaction and are terminal.
+

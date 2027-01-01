@@ -1,4 +1,5 @@
 using System.Data;
+using LogisticsAI.Core;
 using LogisticsAI.Core.Entities;
 using LogisticsAI.Core.Enums;
 using LogisticsAI.Infrastructure;
@@ -55,6 +56,26 @@ public sealed class ShipmentWorkflow(LogisticsDb db)
                 DriverId = driverId, VehicleId = vehicleId, AssignedByUserId = actor, AssignedAt = now,
                 ReplacesAssignmentId = current?.Id, Note = note?.Trim()
             });
+        }, ct);
+
+    public Task ChangeStatusAsync(int id, string version, ShipmentStatus next, string? note,
+        int actor, bool driver, CancellationToken ct) =>
+        MutateAsync(id, version, driver ? actor : null, (shipment, current) =>
+        {
+            if (!ShipmentRules.CanTransition(shipment.Status, next, driver))
+                throw new WorkflowError(409, $"Cannot move from {shipment.Status} to {next}.");
+            if (shipment.Status != ShipmentStatus.Pending && current == null)
+                throw new WorkflowError(409, "An active assignment is required.");
+            if (next is ShipmentStatus.Delayed or ShipmentStatus.Cancelled && string.IsNullOrWhiteSpace(note))
+                throw new WorkflowError(400, "A reason is required for a delay or cancellation.");
+
+            var now = DateTime.UtcNow;
+            if (next == ShipmentStatus.PickedUp) shipment.ActualPickupDate = now;
+            if (next == ShipmentStatus.Delivered) shipment.ActualDeliveryDate = now;
+            if (next is ShipmentStatus.Delivered or ShipmentStatus.Cancelled && current != null)
+                current.ReleasedAt = now;
+            Record(shipment, next, actor, now, note);
+            return Task.CompletedTask;
         }, ct);
 
     private async Task MutateAsync(int id, string version, int? driverUserId,
